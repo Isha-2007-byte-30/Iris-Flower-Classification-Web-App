@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/script.js"></script>
+</head>
+<body>
+  <nav class="nav small">
+    <div class="container nav-inner">
+      <div class="brand"><span class="brand-text">IrisLab</span></div>
+      <div class="nav-links"><a href="/">Home</a></div>
+    </div>
+  </nav>
+
+  <header class="hero small gradient">
+    <div class="container">
+      <h1>Prediction Result</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if error %}
+      <div class="card error">{{ error }}</div>
+    {% else %}
+    <section class="card grid-2">
+      <div>
+        <h2>Input Features</h2>
+        <ul class="feature-list">
+          {% for v in features %}
+          <li>{{ v }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Predicted Species</h2>
+        <p class="prediction">{{ prediction }}</p>
+        <h3>Probabilities</h3>
+        <div class="prob-list">
+          {% for name, p in probabilities %}
+          <div class="prob-row">
+            <div class="prob-label">{{ name }}</div>
+            <div class="prob-bar">
+              <div class="prob-fill" style="width: {{ (p*100)|round(2) }}%"></div>
+            </div>
+            <div class="prob-val">{{ '%.1f'|format(p*100) }}%</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <div class="actions">
+      <a class="btn" href="/">Back Home</a>
+      <a class="btn btn-ghost" href="/models/iris_model.pkl" download>Download Model</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">IrisLab • Results</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iris Classification — Professional Demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/script.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#2b6cb0" />
+          <path d="M7 12c1.5-3 5-3 6 0 1 2.2 4 2.2 5 0" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">IrisLab</span>
+      </div>
+      <div class="nav-links">
+        <a href="#explore">Explore</a>
+        <a href="#predict">Predict</a>
+        <a href="#report">Report</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero gradient">
+    <div class="container">
+      <h1>Iris Species Classifier</h1>
+      <p class="lead">Interactive, accurate classification of Iris flowers. Try the live predictor below.</p>
+      <div class="hero-cta">
+        <a href="#predict" class="btn btn-primary">Try the Predictor</a>
+        <a href="/static/images/pairplot.png" class="btn btn-ghost">View EDA Images</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="explore" class="card grid-2">
+      <div>
+        <h2>Explore Data & Model</h2>
+        <p class="muted">Pairplots and correlation heatmap help understand feature relationships. The model is evaluated using a confusion matrix and classification report.</p>
+        <div class="image-row">
+          {% for img in images %}
+          <figure class="thumb">
+            <img src="/static/{{ img }}" alt="EDA image">
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+      <aside class="card-muted">
+        <h3>Model Info</h3>
+        <p><strong>Saved model:</strong> models/iris_model.pkl</p>
+        <p><strong>Report:</strong></p>
+        <pre class="small-report">{{ report or 'Run training (python train.py) to generate the report.' }}</pre>
+        <div style="margin-top:12px">
+          <a class="btn" href="/reports/classification_report.txt" target="_blank">Open Full Report</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="predict" class="card">
+      <h2>Live Predictor</h2>
+      <p class="muted">Adjust the sliders or type values. Click <strong>Predict</strong> to get a species and probabilities.</p>
+      <form action="/predict" method="post" id="predict-form" class="predict-form">
+        <div class="inputs">
+          {% for label in features %}
+            <div class="input-group">
+              <label>{{ label }}</label>
+              <div class="controls">
+                <input type="range" min="0" max="8" step="0.1" id="slider{{ loop.index }}" data-target="num{{ loop.index }}" value="5.1">
+                <input name="feature{{ loop.index }}" id="num{{ loop.index }}" type="number" step="0.1" required value="5.1">
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Predict</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="report" class="card">
+      <h2>Classification Report</h2>
+      <pre class="report">{{ report or 'Run training (python train.py) to generate the report.' }}</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">IrisLab • Data science demo • Built with Flask</div>
+  </footer>
+</body>
+</html>
